@@ -220,6 +220,118 @@ cout << "Matrix 2=m1:" << endl;
 
 
 }
+#include <iostream>
+
+using namespace std;
+
+template <typename T>
+class List {
+private:
+    struct Node {
+        T data;
+        Node* next;
+        Node(const T& value) : data(value), next(nullptr) {}
+    };
+
+    Node* head;
+    Node* tail;
+
+public:
+    class Iterator {
+    private:
+        Node* current;
+
+    public:
+        Iterator(Node* node) : current(node) {}
+
+        T& operator*() {
+            return current->data;
+        }
+
+        Iterator& operator++() {
+            if (current) {
+                current = current->next;
+            }
+            return *this;
+        }
+
+        Iterator operator++(int) {
+            Iterator temp = *this;
+            if (current) {
+                current = current->next;
+            }
+            return temp;
+        }
+
+        bool operator!=(const Iterator& other) const {
+            return current != other.current;
+        }
+
+        bool operator==(const Iterator& other) const {
+            return current == other.current;
+        }
+    };
+
+    List() : head(nullptr), tail(nullptr) {}
+
+    ~List() {
+        clear();
+    }
+
+    void push_back(const T& value) {
+        Node* newNode = new Node(value);
+        if (head == nullptr) {
+            head = tail = newNode;
+        } else {
+            tail->next = newNode;
+            tail = newNode;
+        }
+    }
+
+    void push_front(const T& value) {
+        Node* newNode = new Node(value);
+        if (head == nullptr) {
+            head = tail = newNode;
+        } else {
+            newNode->next = head;
+            head = newNode;
+        }
+    }
+
+    void clear() {
+        Node* current = head;
+        while (current != nullptr) {
+            Node* nextNode = current->next;
+            delete current;
+            current = nextNode;
+        }
+        head = tail = nullptr;
+    }
+
+    Iterator begin() {
+        return Iterator(head);
+    }
+
+    Iterator end() {
+        return Iterator(nullptr);
+    }
+};
+
+
+void Task4()
+{
+    List<int> intList;
+    intList.push_back(10);
+    intList.push_back(20);
+    intList.push_back(30);
+    intList.push_front(5);
+
+    cout << "element int: ";
+    for (List<int>::Iterator it = intList.begin(); it != intList.end(); ++it) {
+        cout << *it << " ";
+    }
+
+}
 int main()
 {
     int choice;
@@ -230,6 +342,7 @@ int main()
         cout << "1 - Task 1" << endl;
         cout << "2 - Task 2" << endl;
         cout << "3 - Task 3" << endl;
+        cout << "4 - Task 4" << endl;
 
         cout << "0 - Exit" << endl;
         cout << "Choose: ";
@@ -240,6 +353,7 @@ int main()
         case 1: Task1(); break;
         case 2: Task2(); break;
         case 3: Task3();break;
+        case 4: Task4(); break;
 
         case 0: cout << "Exit program" << endl; break;
         default: cout << "Wrong choice" << endl;
